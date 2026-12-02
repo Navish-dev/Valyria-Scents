@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-weather="sunny">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Scent Lab — Valyria Scents</title>
+  <meta name="description" content="Build a scent profile, run a guided dry-down timer, and take the Scent DNA quiz. The Valyria Scents Scent Lab does the maths so you can enjoy the bottle.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23ffffff'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='900' fill='%23000000' text-anchor='middle' letter-spacing='-2'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="lab-hero wrap">
+      <div>
+        <p class="eyebrow">The Scent Lab</p>
+        <h1>Better scent<br><em>by arithmetic.</em></h1>
+        <p>Tell us your family, your sprays, and your strength. We will do the maths, hand you a profile card, and time the dry-down. No more blind buys, no more guessing what "atmospheric mist" means.</p>
+        <div class="lab-hero-actions">
+          <button class="btn btn--accent btn--lg" type="button" data-scroll="#calculator">Build a profile <span class="ico">→</span></button>
+          <button class="btn btn--ghost btn--lg" type="button" data-scroll="#quiz">Take Scent DNA</button>
+        </div>
+        <div class="lab-hero-stats">
+          <div class="lab-hero-stat"><b>5</b><span>scent families</span></div>
+          <div class="lab-hero-stat"><b>1:8–1:18</b><span>ratio range</span></div>
+          <div class="lab-hero-stat"><b>0</b><span>guesswork</span></div>
+        </div>
+      </div>
+      <div class="lab-hero-visual" aria-hidden="true">
+        <div class="lab-orbit">
+          <span>Fresh</span><span>Woody</span><span>Press</span><span>Cold</span>
+        </div>
+        <div class="lab-kettle">
+          <svg viewBox="0 0 240 240" role="img" aria-label="A gooseneck kettle">
+            <path class="kettle-steam" d="M92 62c-10-14 10-20 0-34M120 56c-10-14 10-20 0-34M148 62c-10-14 10-20 0-34"/>
+            <path class="kettle-body" d="M62 100h100l-10 84c-2 12-12 20-24 20H96c-12 0-22-8-24-20l-10-84Z"/>
+            <path class="kettle-water" d="M72 140h80l-5 44c-1 8-7 13-15 13H92c-8 0-14-5-15-13l-5-44Z"/>
+            <path class="kettle-line" d="M62 100h100"/>
+            <path d="M162 108c26 4 34 28 22 46-7 11-19 16-32 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M72 116c-22 4-30 22-20 38 6 10 16 14 26 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path class="kettle-line" d="M104 100V88h16v12"/>
+            <circle cx="112" cy="84" r="4" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="lab-hero-badge"><span class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span> Lab open · always</div>
+      </div>
+    </section>
+
+    <nav class="lab-nav" aria-label="Scent Lab sections">
+      <div class="wrap lab-nav-inner">
+        <button type="button" class="is-active" data-lab-link="calculator" data-scroll="#calculator">Calculator</button>
+        <button type="button" data-lab-link="timer" data-scroll="#timer">Dry-down timer</button>
+        <button type="button" data-lab-link="quiz" data-scroll="#quiz">Scent DNA</button>
+        <button type="button" data-lab-link="notes" data-scroll="#notes">Lab notes</button>
+      </div>
+    </nav>
+
+    <section class="lab-section wrap" id="calculator">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">01 · Profile calculator</p>
+          <h2>Tell us what<br><em>you're blending with.</em></h2>
+          <p class="lead">Pick a family, count the sprays, choose a strength. The card updates live — oil, alcohol, maceration, application, and time.</p>
+        </div>
+        <span class="head-link">Swipe nothing. Read the card. <span class="ico">→</span></span>
+      </div>
+
+      <div class="calculator" data-reveal>
+        <div class="calc-panel">
+          <div class="calc-block">
+            <div class="calc-block-head"><span class="micro">Scent family</span><span class="calc-value" id="calc-method-name">Fresh</span></div>
+            <div class="method-grid" id="method-grid" role="group" aria-label="Scent family">
+              <button type="button" class="method-btn is-active" data-method="pour" aria-pressed="true"><span>Fresh</span></button>
+              <button type="button" class="method-btn" data-method="french" aria-pressed="false"><span>Woody</span></button>
+              <button type="button" class="method-btn" data-method="aeropress" aria-pressed="false"><span>Floral</span></button>
+              <button type="button" class="method-btn" data-method="moka" aria-pressed="false"><span>Oriental</span></button>
+              <button type="button" class="method-btn" data-method="cold" aria-pressed="false"><span>Citrus</span></button>
+            </div>
+          </div>
+
+          <div class="calc-block">
+            <div class="calc-block-head"><span class="micro">Sprays</span><span class="calc-value" id="calc-cups-label">2 sprays</span></div>
+            <div class="stepper-row">
+              <span class="stepper-label">How many are wearing?</span>
+              <div class="stepper">
+                <button type="button" data-cups="-1" aria-label="Fewer sprays">−</button>
+                <span id="calc-cups">2</span>
+                <button type="button" data-cups="1" aria-label="More sprays">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-block">
+            <div class="calc-block-head"><span class="micro">Strength</span><span class="calc-value" id="calc-strength-label">Balanced</span></div>
+            <div class="strength-row" id="strength-row" role="group" aria-label="Scent strength">
+              <button type="button" data-strength="light">Light</button>
+              <button type="button" data-strength="balanced" class="is-active">Balanced</button>
+              <button type="button" data-strength="strong">Strong</button>
+            </div>
+          </div>
+
+          <div class="calc-hint" id="calc-hint">
+            <span id="calc-hint-icon"></span>
+            <span id="calc-hint-text">Balanced is the starting point. Adjust one variable at a time.</span>
+          </div>
+        </div>
+
+        <div class="recipe-card" id="recipe-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="lab-section wrap" id="timer">
+      <div class="timer-section" data-reveal>
+        <div class="timer-grid">
+          <div class="timer-copy">
+            <p class="eyebrow">02 · Dry-down timer</p>
+            <h2>Your phone timer<br>is fine. <em>This is better.</em></h2>
+            <p>It knows the formula, calls out each stage, and chimes when the dry-down is done. Start it, walk away, come back to a better scent.</p>
+            <div class="timer-now">Drying down <b data-timer-method>Fresh</b> <span class="announce-sep">·</span> <span data-timer-ratio>1:16</span></div>
+          </div>
+
+          <div class="timer-dial-wrap">
+            <div class="timer-dial">
+              <svg viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="timer-track" cx="160" cy="160" r="140"/>
+                <circle class="timer-progress" id="timer-progress" cx="160" cy="160" r="140"/>
+              </svg>
+              <div class="timer-center">
+                <span class="micro" id="timer-state-label">Ready</span>
+                <span class="timer-time" id="timer-time">3:00</span>
+                <span class="timer-step-label" id="timer-step-label">Press start</span>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn btn--accent" id="timer-toggle" type="button"><span data-timer-toggle-label>Start</span> <span class="ico" data-timer-toggle-icon>▶</span></button>
+              <button class="icon-btn" id="timer-reset" type="button" aria-label="Reset timer"></button>
+              <button class="btn btn--ghost" id="timer-speed" type="button" hidden>Demo ×60</button>
+            </div>
+            <div class="timer-done" id="timer-done"></div>
+            <div class="timer-steps" id="timer-steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section wrap quiz-section" id="quiz">
+      <div class="quiz-shell" data-reveal>
+        <div class="quiz-intro" id="quiz-intro">
+          <p class="eyebrow">03 · Scent DNA</p>
+          <h2>Five questions.<br><em>One scent fingerprint.</em></h2>
+          <p>We map your nose across sillage, longevity, sweetness, intensity, and projection — then match it to the counter. No email required, no horoscope logic.</p>
+          <button class="btn btn--accent btn--lg" type="button" data-quiz-start>Start the quiz <span class="ico">→</span></button>
+          <div class="quiz-intro-meta">
+            <span><span data-meta-icon="clock"></span> about 60 seconds</span>
+            <span><span data-meta-icon="spark"></span> 3 bottle matches</span>
+            <span><span data-meta-icon="lock"></span> nothing stored on a server</span>
+          </div>
+          <div id="quiz-resume"></div>
+        </div>
+        <div class="quiz-stage" id="quiz-stage"></div>
+        <div class="quiz-result" id="quiz-result"></div>
+      </div>
+    </section>
+
+    <section class="lab-section lab-section--tight wrap" id="notes">
+      <div class="section-head" data-reveal>
+        <div><p class="eyebrow">04 · Lab notes</p><h2>Three things<br><em>worth knowing.</em></h2></div>
+      </div>
+      <div class="lab-notes" data-reveal>
+        <div class="lab-note">
+          <div data-note-icon="scale"></div>
+          <b>Spray it. Every time.</b>
+          <p>A spray of scent can vary by 40% depending on the application and how you mist. A cheap set of pulse points is the single biggest upgrade to your morning.</p>
+        </div>
+        <div class="lab-note">
+          <div data-note-icon="thermometer"></div>
+          <b>Let the bottle rest.</b>
+          <p>Heat alters a light scent. Keep it out of the sun and wait — or just use the maceration on your profile card.</p>
+        </div>
+        <div class="lab-note">
+          <div data-note-icon="clock"></div>
+          <b>Spray fresh. Wear fresh.</b>
+          <p>Scent loses its best aromatics over time. Keep the bottle in the dark, and spritz right before you head out.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/lab.js" defer></script>
+</body>
+</html>

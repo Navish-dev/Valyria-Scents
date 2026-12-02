@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-weather="sunny">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bottle — Valyria Scents</title>
+  <meta name="description" content="A niche fragrance from Valyria Scents. Read the house story, see the scent profile, and wear it properly.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23ffffff'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='900' fill='%23000000' text-anchor='middle' letter-spacing='-2'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="wrap"><nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav></div>
+    <div id="product-page" class="wrap"></div>
+
+    <div id="product-missing" class="wrap not-found" hidden>
+      <div class="empty-glyph" id="missing-glyph"></div>
+      <p class="eyebrow" style="justify-content:center">Lost in the mist</p>
+      <h1>That bottle moved<br><em>with the mood.</em></h1>
+      <p>The scent you were looking for is not on the counter. It may have sold out, or the link may have taken a wrong turn. The rest of the counter is still open.</p>
+      <button class="btn btn--accent" type="button" data-href="shop.html">Back to the counter <span class="ico">→</span></button>
+    </div>
+
+    <div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+  <button class="btn btn--accent" type="button" data-add><span class="ico">🛒</span> Add</button>
+</div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/product.js" defer></script>
+</body>
+</html>

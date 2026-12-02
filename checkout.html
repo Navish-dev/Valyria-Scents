@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-weather="sunny">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Valyria Scents</title>
+  <meta name="description" content="A calm, three-step checkout for niche fragrance. Demo only — no real payments are taken.">
+  <meta name="theme-color" content="#fbf1dd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23ffffff'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='900' fill='%23000000' text-anchor='middle' letter-spacing='-2'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/boot.js"></script>
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="checkout-page wrap" id="checkout-page">
+      <div class="checkout-empty" id="checkout-empty" hidden>
+        <div class="empty-glyph" id="empty-glyph"></div>
+        <p class="eyebrow" style="justify-content:center">Nothing to check out</p>
+        <h1>Your bag is<br><em>still light.</em></h1>
+        <p>Pick a scent, choose an application, and we will meet you back here. The still is already on.</p>
+        <button class="btn btn--accent" type="button" data-href="shop.html">Find a scent <span class="ico">→</span></button>
+        <div id="last-order-link" style="margin-top:18px"></div>
+      </div>
+
+      <div id="checkout-flow">
+        <div class="checkout-head">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h1>Almost<br><em>scent.</em></h1>
+            <p>Three short steps. No account required. We bottle on Tuesday and ship within 24 hours.</p>
+          </div>
+          <span class="secure-note" id="secure-note"></span>
+        </div>
+
+        <div class="checkout-steps" id="checkout-steps" aria-label="Checkout progress">
+          <button type="button" class="checkout-step is-active" data-step-indicator="1"><span class="step-num">1</span><span>Address</span></button>
+          <span class="checkout-step-line"></span>
+          <button type="button" class="checkout-step" data-step-indicator="2"><span class="step-num">2</span><span>Delivery</span></button>
+          <span class="checkout-step-line"></span>
+          <button type="button" class="checkout-step" data-step-indicator="3"><span class="step-num">3</span><span>Payment</span></button>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-main">
+            <div class="checkout-panel is-on" data-panel="1">
+              <form id="step-1-form" novalidate>
+                <div class="checkout-card">
+                  <div class="checkout-card-head"><h2>Where should it go?</h2><span>Step 1 of 3</span></div>
+                  <div class="form-grid">
+                    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@somewhere.in"><span class="field-error" data-error="email"></span></label>
+                    <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="numeric" placeholder="98765 43210"><span class="field-error" data-error="phone"></span></label>
+                    <label class="field"><span>First name</span><input type="text" name="first" autocomplete="given-name" placeholder="Ananya"><span class="field-error" data-error="first"></span></label>
+                    <label class="field"><span>Last name</span><input type="text" name="last" autocomplete="family-name" placeholder="Rao"><span class="field-error" data-error="last"></span></label>
+                    <label class="field span-2"><span>Address</span><input type="text" name="address" autocomplete="street-address" placeholder="Flat, building, street"><span class="field-error" data-error="address"></span></label>
+                    <label class="field span-2"><span>Landmark <em class="field-hint">optional</em></span><input type="text" name="landmark" autocomplete="address-line2" placeholder="Near the old post office"><span class="field-error" data-error="landmark"></span></label>
+                    <label class="field"><span>City</span><input type="text" name="city" autocomplete="address-level2" placeholder="Bengaluru"><span class="field-error" data-error="city"></span></label>
+                    <label class="field"><span>State</span>
+                      <select name="state" autocomplete="address-level1">
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Other">Somewhere else in India</option>
+                      </select>
+                      <span class="field-error" data-error="state"></span>
+                    </label>
+                    <label class="field"><span>PIN code</span><input type="text" name="pin" autocomplete="postal-code" inputmode="numeric" maxlength="6" placeholder="560001"><span class="field-error" data-error="pin"></span></label>
+                    <div class="field"><span>Country</span><input type="text" value="India" readonly tabindex="-1"></div>
+                  </div>
+                  <label class="checkline" style="margin-top:16px"><input type="checkbox" name="save" checked> Save this address for next time (stored in this browser only)</label>
+                </div>
+                <div class="checkout-actions">
+                  <button class="link-btn" type="button" data-href="shop.html">← Keep shopping</button>
+                  <button class="btn btn--accent" type="submit">Continue to delivery <span class="ico">→</span></button>
+                </div>
+              </form>
+            </div>
+
+            <div class="checkout-panel" data-panel="2">
+              <div class="checkout-card">
+                <div class="checkout-card-head"><h2>How fast?</h2><span>Step 2 of 3</span></div>
+                <div class="delivery-options" id="delivery-options"></div>
+                <div class="gift-note">
+                  <label class="field"><span>Gift note <em class="field-hint">optional</em></span><textarea id="gift-note" rows="2" placeholder="Write something they will read with their first cup."></textarea></label>
+                </div>
+                <div class="demo-note" id="delivery-note"></div>
+              </div>
+              <div class="checkout-actions">
+                <button class="link-btn" type="button" data-back="1">← Back to address</button>
+                <button class="btn btn--accent" type="button" data-next="3">Continue to payment <span class="ico">→</span></button>
+              </div>
+            </div>
+
+            <div class="checkout-panel" data-panel="3">
+              <div class="checkout-card">
+                <div class="checkout-card-head"><h2>How would you like to pay?</h2><span>Step 3 of 3</span></div>
+                <div class="payment-options" id="payment-options">
+                  <label class="payment-option"><input type="radio" name="payment" value="upi" checked><span data-pay-icon="upi"></span><b>UPI</b><span>GPay · PhonePe</span></label>
+                  <label class="payment-option"><input type="radio" name="payment" value="stripe"><span data-pay-icon="card"></span><b>Card (Stripe)</b><span>Secure payment via Stripe</span></label>
+                  <label class="payment-option"><input type="radio" name="payment" value="cash"><span data-pay-icon="cash"></span><b>Cash on Delivery</b><span>₹29 fee applied</span></label>
+                </div>
+
+                <div class="payment-fields is-on" data-payment-fields="upi">
+                  <div class="form-grid">
+                    <label class="field span-2"><span>UPI ID</span><input type="text" name="upi" autocomplete="off" placeholder="you@okhdfcbank"><span class="field-error" data-error="upi"></span></label>
+                  </div>
+                  <p class="form-note">Demo only. No collect request will be sent to your UPI app.</p>
+                </div>
+
+                <div class="payment-fields" data-payment-fields="stripe" id="stripe-elements">
+                  <div class="stripe-head">
+                    <span class="micro">Stripe Checkout</span>
+                    <span class="stripe-badge">PCI-DSS · Test Mode</span>
+                  </div>
+                  <div class="field">
+                    <span>Card details</span>
+                    <div id="stripe-card-element" class="stripe-card-box"></div>
+                    <span class="field-error" id="card-errors" data-error="stripe" role="alert"></span>
+                  </div>
+                  <div id="stripe-fallback-fields" hidden></div>
+                  <p class="form-note stripe-test-hint">Stripe test card: <code>4242 4242 4242 4242</code> · any future expiry (e.g. <code>12/28</code>) · any 3-digit CVC.</p>
+                </div>
+
+                <div class="payment-fields" data-payment-fields="cash">
+                  <div class="demo-note" style="margin-top:0"><span data-cash-icon></span><span><b>Cash on delivery adds ₹29.</b> Keep it handy for the courier. Available on orders under ₹5,000.</span></div>
+                </div>
+
+                <div class="demo-note" id="payment-demo-note"></div>
+              </div>
+              <div class="checkout-actions">
+                <button class="link-btn" type="button" data-back="2">← Back to delivery</button>
+                <button class="btn btn--accent" id="place-order" type="button">Place order · <span data-order-total></span></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="checkout-summary" id="checkout-summary" aria-label="Order summary"></aside>
+        </div>
+      </div>
+
+      <div class="confirmation" id="confirmation"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</body>
+</html>

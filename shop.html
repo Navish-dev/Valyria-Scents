@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-weather="sunny">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Counter — Valyria Scents</title>
+  <meta name="description" content="Eight niche fragrances from four perfume houses. Ask for a mood, a scent family, or a budget and the counter will find your bottle.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23ffffff'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='900' fill='%23000000' text-anchor='middle' letter-spacing='-2'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/boot.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head wrap">
+      <div class="page-head-grid">
+        <div>
+          <p class="eyebrow">The counter</p>
+          <h1>Find your<br><em>mood.</em></h1>
+          <p>Eight niche fragrances from four perfume houses. Filter like a normal person, or just tell us what you feel like. The counter understands.</p>
+        </div>
+        <div class="page-head-aside">
+          <span class="big">8</span>
+          <span class="micro">scents · 4 houses</span>
+          <span class="micro">bottled every Tuesday</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Search the counter">
+      <form class="shop-search" id="smart-search" role="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr-only" for="search-input">Search the counter</label>
+        <input id="search-input" type="search" name="q" placeholder="Try “something woody for evenings under ₹700”" autocomplete="off">
+        <button class="btn btn--accent" type="submit">Ask the counter <span class="ico" aria-hidden="true">→</span></button>
+      </form>
+      <div class="search-hint-row">
+        <span class="micro">Try</span>
+        <button class="search-example" type="button" data-example="fruity and bright for cold days under ₹750">fruity + bright + under ₹750</button>
+        <button class="search-example" type="button" data-example="something strong and oriental for late nights">strong + oriental + late night</button>
+        <button class="search-example" type="button" data-example="alcohol-free for evenings">alcohol-free + evening</button>
+        <button class="search-example" type="button" data-example="a gift for a rainy day">a gift + rainy day</button>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Products">
+      <div class="shop-layout">
+        <aside class="filters" id="filters" aria-label="Filters">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <button class="link-btn filters-reset" type="button" data-reset-filters>Reset all</button>
+          </div>
+          <div id="filter-groups"></div>
+        </aside>
+
+        <div class="shop-main">
+          <div class="shop-top">
+            <span class="shop-count" id="shop-count" aria-live="polite">Showing all 8 scents</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button class="btn btn--ghost btn--sm filters-mobile-btn" type="button" data-toggle-filters aria-expanded="false">Filters</button>
+              <div class="shop-sort">
+                <label for="sort">Sort</label>
+                <select id="sort">
+                  <option value="featured">Featured</option>
+                  <option value="rating">Top rated</option>
+                  <option value="low">Price: low → high</option>
+                  <option value="high">Price: high → low</option>
+                  <option value="name">A → Z</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="smart-read" class="smart-read" hidden></div>
+          <div id="active-filters" class="active-filters"></div>
+          <div id="personal-pick"></div>
+          <div class="product-grid shop-grid" id="shop-grid"></div>
+          <div id="shop-empty" class="shop-empty" hidden>
+            <div class="empty-glyph" id="shop-empty-glyph"></div>
+            <h3>Nothing matched that mood.</h3>
+            <p>Try loosening one filter, or ask the counter for something simpler. We can work with "warm and woody".</p>
+            <button class="btn btn--accent" type="button" data-reset-filters>Reset everything</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

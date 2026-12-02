@@ -1,0 +1,90 @@
+VALYRIA SCENTS WEB STORE - TRANSFORMATION PROMPT
+================================================
+
+OVERVIEW:
+Transformed a static "Monsoon Scents" niche perfumery demo into a dynamic multipage web store called "Valyria Scents" with theme toggle and Stripe payment integration.
+
+BRANDING CHANGES: "Monsoon Scents" → "Valyria Scents"
+-------------------------------------------------------
+HTML FILES MODIFIED (5):
+- index.html: Title "Valyria Scents — Wear the mood", icon VS (was MS)
+- shop.html: Title "The Counter — Valyria Scents", icon VS (was MS)
+- product.html: Title "Bottle — Valyria Scents", icon VS (was MS)
+- checkout.html: Title "Checkout — Valyria Scents"
+- lab.html: Title "The Scent Lab — Valyria Scents", description updated
+
+JS FILES MODIFIED (4):
+- app.js: Brand references, aria-labels, copyright text, document titles
+- checkout.js: Order titles, document titles
+- product.js: Document titles, brand name in structured data
+- lab.js: Formula descriptions, quiz labels
+
+CSS FILES MODIFIED (2):
+- base.css: Added html[data-theme="dark"] theme variables
+- chrome.css: Added .theme-toggle button styles
+
+THEME TOGGLE IMPLEMENTATION:
+----------------------
+- Header button with sun/moon icons (top-right, next to search)
+- Click toggles data-theme="dark" on <html> element
+- Preference persisted to localStorage as "valyria_theme"
+- Automatic restoration on page load
+- Dark mode CSS variables defined in base.css
+
+DARK MODE COLORS:
+- Light: --paper: #ffffff, --ink: #000000
+- Dark: --paper: #15171b, --ink: #fafafa, --surface: #2a2d39
+- Accent: --accent: #ff003c (Valyria red)
+
+STRIPE PAYMENT GATEWAY:
+--------------------
+- Stripe.js loaded: <script src="https://js.stripe.com/v3/"></script>
+- Stripe Elements replaces manual card form
+- Payment options: UPI, Stripe Card, or Cash on Delivery (₹29 fee)
+- Test card: 4242 4242 4242 4242
+
+CHECKOUT FLOW:
+1. Add products to bag
+2. Go to checkout  
+3. Select "Card (Stripe)" payment option
+4. Stripe Elements appears for card input
+5. Complete payment securely
+6. Order confirmation shows
+
+MULTIPAGE WEB STRUCTURE (5 Pages):
+- Home (/): Hero, weather mood picker, featured products
+- Shop (/shop.html): Filters, smart search, sorting
+- Product (/product.html): Scent detail with flavor radar, buy controls
+- Checkout (/checkout.html): 3-step form (Address → Delivery → Payment)
+- Lab (/lab.html#quiz): Scent DNA quiz, profile builder
+
+BUTTON PLACEMENTS BY PAGE:
+- index.html (1): Join newsletter submit
+- shop.html (8): Search, filters, reset buttons
+- product.html (1): Add to bag (dynamically generated)
+- checkout.html (5): Step navigation, place order
+- lab.html (9): Quiz controls, timer, strength selection
+
+FILES MODIFIED SUMMARY:
+- 5 HTML files
+- 2 CSS files  
+- 4 JS files
+- New: Stripe.js script tag
+
+HOW TO RUN:
+------------
+1. Open command prompt
+2. cd D:\valyria-scents
+3. python -m http.server 8080
+4. Open: http://localhost:8080
+
+All features available after running server:
+- Theme toggle (sun/moon button)
+- Shop with filters and search
+- Product pages with add to bag
+- Checkout with UPI/Stripe/Cash
+- Scent DNA quiz
+- Full Valyria Scents branding throughout
+
+================================================
+END OF PROMPT
