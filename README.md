@@ -17,6 +17,10 @@
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License">
 </p>
 
+<p align="center">
+  <a href="https://navish-dev.github.io/Valyria-Scents/"><img src="https://img.shields.io/badge/LIVE%20DEMO-valyria--scents-ff003c?style=for-the-badge" alt="Live demo"></a>
+</p>
+
 ---
 
 ## ✨ What is this?
